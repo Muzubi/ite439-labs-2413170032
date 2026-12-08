@@ -59,6 +59,7 @@ class OverflowDemo extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           // ข้อ 5 — บั๊กอยู่ตรงนี้: ห้องมี 12 ห้อง สูงรวมเกินความสูงจอ
           //         ผลที่ต้องได้: เลื่อนขึ้น-ลงดูได้ครบทุกห้อง ไม่มีแถบเหลือง-ดำด้านล่าง
+        child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -66,6 +67,7 @@ class OverflowDemo extends StatelessWidget {
               const SizedBox(height: 16),
               for (final room in rooms) RoomCard(room: room),
             ],
+          ),
           ),
         ),
       ),
@@ -88,6 +90,7 @@ class RoomCard extends StatelessWidget {
       ),
       // ข้อ 4 — บั๊กอยู่ใน Row นี้: ชื่อห้องที่ยาวดันจนล้นทางขวา
       //         ผลที่ต้องได้: ชื่อยาวถูกตัดท้ายด้วย ... อยู่ในบรรทัดเดียว และคำว่า ว่าง / เต็ม ยังอยู่ชิดขวา
+      
       child: Row(
         children: [
           const Icon(
@@ -96,13 +99,25 @@ class RoomCard extends StatelessWidget {
             color: AppColors.primary,
           ),
           const SizedBox(width: 12),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(room.name, style: AppText.label),
-              const SizedBox(height: 4),
-              Text(room.detail, style: AppText.small),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  room.name,
+                 style: AppText.label,
+                  maxLines: 1,
+                 overflow: TextOverflow.ellipsis,
+               ),
+               const SizedBox(height: 4),
+               Text(
+                 room.detail,
+                style: AppText.small,
+               maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
           ),
           const SizedBox(width: 12),
           Text(
